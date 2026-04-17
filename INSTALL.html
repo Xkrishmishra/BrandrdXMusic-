@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrandrdXMusic — Installation Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700;800&display=swap');
+
+  :root {
+    --bg: #0a0d14;
+    --surface: #111520;
+    --surface2: #161b28;
+    --border: #1e2740;
+    --accent: #5b8dee;
+    --accent2: #7c3aed;
+    --green: #34d399;
+    --orange: #fb923c;
+    --red: #f87171;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --code-bg: #0d1117;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* Animated grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(91,141,238,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(91,141,238,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  .hero {
+    text-align: center;
+    padding: 60px 0 50px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, rgba(91,141,238,0.15), rgba(124,58,237,0.15));
+    border: 1px solid rgba(91,141,238,0.3);
+    padding: 6px 16px;
+    border-radius: 99px;
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    background: linear-gradient(135deg, #fff 30%, var(--accent) 70%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* Feature pills */
+  .features {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 30px 0 50px;
+  }
+
+  .pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 99px;
+    font-size: 13px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Section cards */
+  .section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    opacity: 0.6;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .section-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(91,141,238,0.2), rgba(124,58,237,0.2));
+    border: 1px solid rgba(91,141,238,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .section-subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Steps */
+  .step {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 20px;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .step-content { flex: 1; }
+
+  .step-label {
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+
+  /* Code blocks */
+  .code-block {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 10px 0;
+  }
+
+  .code-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px;
+    background: rgba(255,255,255,0.03);
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .code-dots {
+    display: flex;
+    gap: 6px;
+  }
+
+  .code-dots span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  .dot-red { background: #ff5f56; }
+  .dot-yellow { background: #ffbd2e; }
+  .dot-green { background: #27c93f; }
+
+  .copy-btn {
+    cursor: pointer;
+    background: rgba(91,141,238,0.15);
+    border: 1px solid rgba(91,141,238,0.3);
+    color: var(--accent);
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    transition: all 0.2s;
+  }
+
+  .copy-btn:hover { background: rgba(91,141,238,0.25); }
+  .copy-btn.copied { color: var(--green); border-color: var(--green); }
+
+  pre {
+    padding: 16px;
+    overflow-x: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #c9d1d9;
+  }
+
+  pre .comment { color: #6e7681; }
+  pre .cmd { color: #79c0ff; }
+  pre .str { color: #a5d6ff; }
+  pre .key { color: var(--green); }
+  pre .val { color: #ffa657; }
+
+  /* Info boxes */
+  .info-box {
+    display: flex;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    margin: 14px 0;
+    font-size: 14px;
+  }
+
+  .info-box.tip { background: rgba(52,211,153,0.08); border: 1px solid rgba(52,211,153,0.2); }
+  .info-box.warn { background: rgba(251,146,60,0.08); border: 1px solid rgba(251,146,60,0.2); }
+  .info-box.danger { background: rgba(248,113,113,0.08); border: 1px solid rgba(248,113,113,0.2); }
+  .info-box.info { background: rgba(91,141,238,0.08); border: 1px solid rgba(91,141,238,0.2); }
+
+  .info-box .icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .info-box .content { flex: 1; }
+  .info-box strong { display: block; margin-bottom: 2px; }
+
+  /* Command table */
+  .cmd-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+
+  .cmd-table th {
+    background: rgba(255,255,255,0.04);
+    padding: 10px 14px;
+    text-align: left;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cmd-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    vertical-align: middle;
+  }
+
+  .cmd-table tr:last-child td { border-bottom: none; }
+  .cmd-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  code {
+    background: rgba(91,141,238,0.12);
+    border: 1px solid rgba(91,141,238,0.2);
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: #93c5fd;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+
+  .badge-music { background: rgba(91,141,238,0.15); color: var(--accent); border: 1px solid rgba(91,141,238,0.3); }
+  .badge-admin { background: rgba(248,113,113,0.15); color: var(--red); border: 1px solid rgba(248,113,113,0.3); }
+  .badge-sudo { background: rgba(251,146,60,0.15); color: var(--orange); border: 1px solid rgba(251,146,60,0.3); }
+  .badge-all { background: rgba(52,211,153,0.15); color: var(--green); border: 1px solid rgba(52,211,153,0.3); }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 4px; margin-bottom: 16px; }
+
+  .tab {
+    padding: 8px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+
+  .tab.active {
+    background: linear-gradient(135deg, rgba(91,141,238,0.2), rgba(124,58,237,0.2));
+    border-color: rgba(91,141,238,0.4);
+    color: var(--text);
+  }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* File tree */
+  .tree {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 2;
+  }
+
+  .tree-dir { color: var(--accent); }
+  .tree-file { color: #c9d1d9; }
+  .tree-comment { color: var(--muted); }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 40px 0;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+
+  .footer a { color: var(--accent); text-decoration: none; }
+
+  /* Responsive */
+  @media (max-width: 640px) {
+    .section { padding: 20px; }
+    pre { font-size: 11px; }
+    .cmd-table { font-size: 12px; }
+    .cmd-table th, .cmd-table td { padding: 8px 10px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-badge">🎵 Production-Ready Bot</div>
+    <h1>BrandrdXMusic</h1>
+    <p>Full installation guide for your Music + Group Management Telegram Bot. Works on Termux, VPS, and Docker.</p>
+  </div>
+
+  <div class="features">
+    <div class="pill">🎵 YouTube Music</div>
+    <div class="pill">👮 Group Moderation</div>
+    <div class="pill">🛡️ Anti-Spam</div>
+    <div class="pill">📊 Analytics</div>
+    <div class="pill">🗄️ MongoDB</div>
+    <div class="pill">🔐 Sudo System</div>
+    <div class="pill">🐳 Docker Support</div>
+    <div class="pill">📱 Termux Ready</div>
+  </div>
+
+  <!-- Prerequisites -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">📋</div>
+      <div>
+        <div class="section-title">Prerequisites</div>
+        <div class="section-subtitle">What you need before starting</div>
+      </div>
+    </div>
+
+    <div class="info-box tip">
+      <div class="icon">✅</div>
+      <div class="content">
+        <strong>Accounts & Credentials Required</strong>
+        Get these ready before installation.
+      </div>
+    </div>
+
+    <table class="cmd-table">
+      <thead>
+        <tr><th>Requirement</th><th>Where to Get</th><th>Variable</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Telegram API ID</td><td><a href="https://my.telegram.org" style="color:var(--accent)">my.telegram.org</a></td><td><code>API_ID</code></td></tr>
+        <tr><td>Telegram API Hash</td><td><a href="https://my.telegram.org" style="color:var(--accent)">my.telegram.org</a></td><td><code>API_HASH</code></td></tr>
+        <tr><td>Bot Token</td><td><a href="https://t.me/BotFather" style="color:var(--accent)">@BotFather</a></td><td><code>BOT_TOKEN</code></td></tr>
+        <tr><td>MongoDB URI</td><td><a href="https://mongodb.com/atlas" style="color:var(--accent)">mongodb.com/atlas</a></td><td><code>MONGO_DB_URI</code></td></tr>
+        <tr><td>Your Telegram ID</td><td><a href="https://t.me/userinfobot" style="color:var(--accent)">@userinfobot</a></td><td><code>OWNER_ID</code></td></tr>
+        <tr><td>Log Group ID</td><td>Create a private group, add bot</td><td><code>LOG_GROUP_ID</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Installation tabs -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">⚙️</div>
+      <div>
+        <div class="section-title">Installation</div>
+        <div class="section-subtitle">Choose your deployment method</div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('termux', this)">📱 Termux</button>
+      <button class="tab" onclick="switchTab('vps', this)">🖥️ VPS/Linux</button>
+      <button class="tab" onclick="switchTab('docker', this)">🐳 Docker</button>
+    </div>
+
+    <!-- TERMUX -->
+    <div id="tab-termux" class="tab-content active">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-label">Install required packages</div>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+              <span>Termux</span>
+              <button class="copy-btn" onclick="copyCode(this)">copy</button>
+            </div>
+            <pre>pkg update -y && pkg upgrade -y
+pkg install -y python git ffmpeg</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-label">Clone and enter the project</div>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+              <span>Termux</span>
+              <button class="copy-btn" onclick="copyCode(this)">copy</button>
+            </div>
+            <pre>git clone https://github.com/YOUR_USERNAME/BrandrdXMusic
+cd BrandrdXMusic</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-label">Create and edit your .env config</div>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+              <span>Termux</span>
+              <button class="copy-btn" onclick="copyCode(this)">copy</button>
+            </div>
+            <pre>cp .env.example .env
+nano .env    # or: vi .env</pre>
+          </div>
+          <div class="info-box info">
+            <div class="icon">💡</div>
+            <div class="content">Fill in all values in .env — especially API_ID, API_HASH, BOT_TOKEN, MONGO_DB_URI, and OWNER_ID.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <div class="step-label">Install Python dependencies</div>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+              <span>Termux</span>
+              <button class="copy-btn" onclick="copyCode(this)">copy</button>
+            </div>
+            <pre>pip install -r requirements.txt</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <div class="step-label">Run the bot (keep-alive with nohup)</div>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+              <span>Termux</span>
+              <button class="copy-btn" onclick="copyCode(this)">copy</button>
+            </div>
+            <pre><span class="comment"># Foreground (development)</span>
+python -m BrandrdXMusic
+
+<span class="comment"># Background (production — survives Termux sleep)</span>
+nohup python -m BrandrdXMusic &gt; logs/output.log 2&gt;&amp;1 &amp;
+echo "Bot PID: $!"</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-box tip">
+        <div class="icon">🔋</div>
+        <div class="content"><strong>Termux Tip</strong> Go to Android battery settings → Termux → disable battery optimization. Also enable "Acquire Wakelock" in the Termux notification to prevent sleep.</div>
+      </div>
+    </div>
+
+    <!-- VPS -->
+    <div id="tab-vps" class="tab-content">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-label">Update system and install dependencies</div>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+              <span>Ubuntu/Debian VPS</span>
+              <button class="copy-btn" onclick="copyCode(this)">copy</button>
+            </div>
+            <pre>sudo apt update && sudo apt upgrade -y
+sudo apt install -y python3 python3-pip python3-venv git ffmpeg</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-label">Clone repo and set up virtual environment</div>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+              <span>VPS Shell</span>
+              <button class="copy-btn" onclick="copyCode(this)">copy</button>
+            </div>
+            <pre>git clone https://github.com/YOUR_USERNAME/BrandrdXMusic
+cd BrandrdXMusic
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-label">Configure environment</div>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+              <span>VPS Shell</span>
+              <button class="copy-btn" onclick="copyCode(this)">copy</button>
+            </div>
+            <pre>cp .env.example .env
+nano .env</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <div class="step-label">Create systemd service for auto-restart</div>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+              <span>/etc/systemd/system/brandrdxmusic.service</span>
+              <button class="copy-btn" onclick="copyCode(this)">copy</button>
+            </div>
+            <pre>[Unit]
+Description=BrandrdXMusic Telegram Bot
+After=network.target
+
+[Service]
+User=YOUR_USER
+WorkingDirectory=/home/YOUR_USER/BrandrdXMusic
+ExecStart=/home/YOUR_USER/BrandrdXMusic/venv/bin/python -m BrandrdXMusic
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target</pre>
+          </div>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+              <span>Enable & Start</span>
+              <button class="copy-btn" onclick="copyCode(this)">copy</button>
+            </div>
+            <pre>sudo systemctl daemon-reload
+sudo systemctl enable brandrdxmusic
+sudo systemctl start brandrdxmusic
+sudo systemctl status brandrdxmusic</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DOCKER -->
+    <div id="tab-docker" class="tab-content">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-label">Configure .env file</div>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+              <span>Shell</span>
+              <button class="copy-btn" onclick="copyCode(this)">copy</button>
+            </div>
+            <pre>cp .env.example .env
+nano .env  <span class="comment"># Fill in all values</span></pre>
+          </div>
+          <div class="info-box warn">
+            <div class="icon">⚠️</div>
+            <div class="content"><strong>Docker MongoDB</strong> When using docker-compose, set <code>MONGO_DB_URI=mongodb://mongo:27017/brandrdxmusic</code> — it uses the internal container hostname.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-label">Build and start with docker-compose</div>
+          <div class="code-block">
+            <div class="code-header">
+              <div class="code-dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+              <span>Shell</span>
+              <button class="copy-btn" onclick="copyCode(this)">copy</button>
+            </div>
+            <pre><span class="comment"># Start everything (bot + MongoDB)</span>
+docker-compose up -d
+
+<span class="comment"># View live logs</span>
+docker-compose logs -f bot
+
+<span class="comment"># Restart bot only</span>
+docker-compose restart bot
+
+<span class="comment"># Stop everything</span>
+docker-compose down</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Config reference -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🔧</div>
+      <div>
+        <div class="section-title">.env Configuration Reference</div>
+        <div class="section-subtitle">All available environment variables</div>
+      </div>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <div class="code-dots"><span class="dot-red"></span><span class="dot-yellow"></span><span class="dot-green"></span></div>
+        <span>.env</span>
+        <button class="copy-btn" onclick="copyCode(this)">copy</button>
+      </div>
+      <pre><span class="comment"># ── Core (REQUIRED) ──────────────────────────────</span>
+<span class="key">API_ID</span>=<span class="val">12345678</span>
+<span class="key">API_HASH</span>=<span class="val">your_api_hash_here</span>
+<span class="key">BOT_TOKEN</span>=<span class="val">your_bot_token_here</span>
+<span class="key">MONGO_DB_URI</span>=<span class="val">mongodb+srv://user:pass@cluster.mongodb.net/brandrdxmusic</span>
+<span class="key">OWNER_ID</span>=<span class="val">123456789</span>
+
+<span class="comment"># ── Security ──────────────────────────────────────</span>
+<span class="key">SUDO_USERS</span>=<span class="val">123456789 987654321</span>     <span class="comment"># space-separated</span>
+<span class="key">LOG_GROUP_ID</span>=<span class="val">-100xxxxxxxxxx</span>         <span class="comment"># negative ID for supergroup</span>
+
+<span class="comment"># ── Branding ──────────────────────────────────────</span>
+<span class="key">BOT_NAME</span>=<span class="val">BrandrdXMusic</span>
+<span class="key">BOT_USERNAME</span>=<span class="val">BrandrdXMusicBot</span>       <span class="comment"># without @</span>
+<span class="key">SUPPORT_CHAT</span>=<span class="val">https://t.me/yoursupport</span>
+<span class="key">IMAGE_FILL</span>=<span class="val">https://te.legra.ph/file/banner.jpg</span>
+
+<span class="comment"># ── Music Limits ──────────────────────────────────</span>
+<span class="key">DURATION_LIMIT</span>=<span class="val">120</span>                   <span class="comment"># max track length in minutes</span>
+<span class="key">PLAYLIST_LIMIT</span>=<span class="val">15</span>                    <span class="comment"># max tracks from a playlist</span>
+
+<span class="comment"># ── Anti-Spam ─────────────────────────────────────</span>
+<span class="key">WARN_LIMIT</span>=<span class="val">3</span>                         <span class="comment"># warns before auto-ban</span>
+<span class="key">FLOOD_WAIT</span>=<span class="val">5</span>                         <span class="comment"># seconds between allowed messages</span>
+
+<span class="comment"># ── Content Filter ────────────────────────────────</span>
+<span class="key">BLOCKED_WORDS</span>=<span class="val">spam,badword,nsfw</span>      <span class="comment"># comma-separated, no spaces</span></pre>
+    </div>
+  </div>
+
+  <!-- Command Reference -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">📖</div>
+      <div>
+        <div class="section-title">Command Reference</div>
+        <div class="section-subtitle">All available bot commands</div>
+      </div>
+    </div>
+
+    <p style="color:var(--muted);font-size:14px;margin-bottom:16px;">Permission levels: <span class="badge badge-all">ALL</span> anyone &nbsp;·&nbsp; <span class="badge badge-admin">ADMIN</span> group admins &nbsp;·&nbsp; <span class="badge badge-sudo">SUDO</span> sudo list &nbsp;·&nbsp; <span class="badge badge-music">MUSIC</span> voice chat</p>
+
+    <table class="cmd-table">
+      <thead><tr><th>Command</th><th>Description</th><th>Access</th></tr></thead>
+      <tbody>
+        <tr><td><code>/start</code></td><td>Welcome message with feature buttons</td><td><span class="badge badge-all">ALL</span></td></tr>
+        <tr><td><code>/help</code></td><td>Help menu with category navigation</td><td><span class="badge badge-all">ALL</span></td></tr>
+        <tr><td><code>/alive</code></td><td>Check bot status and uptime</td><td><span class="badge badge-all">ALL</span></td></tr>
+        <tr><td><code>/ping</code></td><td>Bot response speed (ms)</td><td><span class="badge badge-all">ALL</span></td></tr>
+        <tr><td><code>/play &lt;query/url&gt;</code></td><td>Play music in voice chat</td><td><span class="badge badge-music">MUSIC</span></td></tr>
+        <tr><td><code>/pause</code></td><td>Pause current track</td><td><span class="badge badge-music">MUSIC</span></td></tr>
+        <tr><td><code>/resume</code></td><td>Resume paused track</td><td><span class="badge badge-music">MUSIC</span></td></tr>
+        <tr><td><code>/skip</code></td><td>Skip to next in queue</td><td><span class="badge badge-music">MUSIC</span></td></tr>
+        <tr><td><code>/stop</code></td><td>Stop playback and clear queue</td><td><span class="badge badge-music">MUSIC</span></td></tr>
+        <tr><td><code>/queue</code></td><td>Show current queue</td><td><span class="badge badge-all">ALL</span></td></tr>
+        <tr><td><code>/current</code></td><td>Show now playing track</td><td><span class="badge badge-all">ALL</span></td></tr>
+        <tr><td><code>/playlist &lt;url&gt;</code></td><td>Add YouTube playlist to queue</td><td><span class="badge badge-music">MUSIC</span></td></tr>
+        <tr><td><code>/ban</code></td><td>Ban a user from the group</td><td><span class="badge badge-admin">ADMIN</span></td></tr>
+        <tr><td><code>/unban</code></td><td>Unban a user</td><td><span class="badge badge-admin">ADMIN</span></td></tr>
+        <tr><td><code>/mute</code></td><td>Mute a user</td><td><span class="badge badge-admin">ADMIN</span></td></tr>
+        <tr><td><code>/unmute</code></td><td>Unmute a user</td><td><span class="badge badge-admin">ADMIN</span></td></tr>
+        <tr><td><code>/kick</code></td><td>Kick a user</td><td><span class="badge badge-admin">ADMIN</span></td></tr>
+        <tr><td><code>/warn</code></td><td>Warn a user (auto-ban at limit)</td><td><span class="badge badge-admin">ADMIN</span></td></tr>
+        <tr><td><code>/warns</code></td><td>Show user's warning history</td><td><span class="badge badge-admin">ADMIN</span></td></tr>
+        <tr><td><code>/resetwarns</code></td><td>Reset all warnings for a user</td><td><span class="badge badge-admin">ADMIN</span></td></tr>
+        <tr><td><code>/antilink on/off</code></td><td>Toggle link deletion filter</td><td><span class="badge badge-admin">ADMIN</span></td></tr>
+        <tr><td><code>/filter &lt;kw&gt; &lt;reply&gt;</code></td><td>Add custom keyword auto-reply</td><td><span class="badge badge-admin">ADMIN</span></td></tr>
+        <tr><td><code>/filters</code></td><td>List all active filters</td><td><span class="badge badge-admin">ADMIN</span></td></tr>
+        <tr><td><code>/stats</code></td><td>Group or bot-wide statistics</td><td><span class="badge badge-all">ALL</span></td></tr>
+        <tr><td><code>/top</code></td><td>Most active users leaderboard</td><td><span class="badge badge-all">ALL</span></td></tr>
+        <tr><td><code>/id</code></td><td>Get user / chat ID</td><td><span class="badge badge-all">ALL</span></td></tr>
+        <tr><td><code>/info</code></td><td>Detailed user information</td><td><span class="badge badge-all">ALL</span></td></tr>
+        <tr><td><code>/broadcast</code></td><td>Broadcast message to all users</td><td><span class="badge badge-sudo">SUDO</span></td></tr>
+        <tr><td><code>/gcast</code></td><td>Broadcast to all groups</td><td><span class="badge badge-sudo">SUDO</span></td></tr>
+        <tr><td><code>/gban</code></td><td>Global ban a user</td><td><span class="badge badge-sudo">SUDO</span></td></tr>
+        <tr><td><code>/addsudo</code></td><td>Add a sudo user</td><td><span class="badge badge-admin">ADMIN</span></td></tr>
+        <tr><td><code>/sudolist</code></td><td>List sudo users</td><td><span class="badge badge-sudo">SUDO</span></td></tr>
+        <tr><td><code>/restart</code></td><td>Restart the bot</td><td><span class="badge badge-admin">ADMIN</span></td></tr>
+        <tr><td><code>/logs</code></td><td>Get bot log file</td><td><span class="badge badge-sudo">SUDO</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Project Structure -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">📁</div>
+      <div>
+        <div class="section-title">Project Structure</div>
+        <div class="section-subtitle">Modular plugin-based architecture</div>
+      </div>
+    </div>
+
+    <div class="tree">
+<span class="tree-dir">BrandrdXMusic/</span>
+├── <span class="tree-file">__main__.py</span>            <span class="tree-comment"># Entry point</span>
+├── <span class="tree-file">config.py</span>              <span class="tree-comment"># All settings via .env</span>
+├── <span class="tree-file">.env.example</span>           <span class="tree-comment"># Config template</span>
+├── <span class="tree-file">requirements.txt</span>
+├── <span class="tree-file">Dockerfile</span>
+├── <span class="tree-file">docker-compose.yml</span>
+│
+└── <span class="tree-dir">BrandrdXMusic/</span>         <span class="tree-comment"># Main package</span>
+    ├── <span class="tree-file">__init__.py</span>        <span class="tree-comment"># App + Logger init</span>
+    │
+    ├── <span class="tree-dir">core/</span>
+    │   ├── <span class="tree-file">bot.py</span>         <span class="tree-comment"># Startup/shutdown lifecycle</span>
+    │   └── <span class="tree-file">call.py</span>        <span class="tree-comment"># PyTgCalls queue engine</span>
+    │
+    ├── <span class="tree-dir">database/</span>
+    │   └── <span class="tree-file">mongodb.py</span>     <span class="tree-comment"># Motor async MongoDB layer</span>
+    │
+    ├── <span class="tree-dir">utils/</span>
+    │   ├── <span class="tree-file">helpers.py</span>     <span class="tree-comment"># Decorators, permissions</span>
+    │   ├── <span class="tree-file">formatters.py</span>  <span class="tree-comment"># Time/size formatters</span>
+    │   ├── <span class="tree-file">youtube.py</span>     <span class="tree-comment"># YouTube API + download</span>
+    │   └── <span class="tree-file">keyboards.py</span>   <span class="tree-comment"># Inline keyboard builders</span>
+    │
+    └── <span class="tree-dir">plugins/</span>          <span class="tree-comment"># Auto-loaded by Pyrogram</span>
+        ├── <span class="tree-dir">music/</span>
+        │   ├── <span class="tree-file">play.py</span>    <span class="tree-comment"># /play /pause /resume /skip /stop /queue /current</span>
+        │   └── <span class="tree-file">playlist.py</span> <span class="tree-comment"># /playlist</span>
+        ├── <span class="tree-dir">management/</span>
+        │   ├── <span class="tree-file">admin.py</span>   <span class="tree-comment"># /ban /unban /mute /kick /warn</span>
+        │   ├── <span class="tree-file">antispam.py</span> <span class="tree-comment"># Anti-flood, link filter, NSFW</span>
+        │   └── <span class="tree-file">owner.py</span>   <span class="tree-comment"># /broadcast /gban /sudo</span>
+        └── <span class="tree-dir">utils/</span>
+            ├── <span class="tree-file">start.py</span>   <span class="tree-comment"># /start /help /alive /ping</span>
+            └── <span class="tree-file">stats.py</span>   <span class="tree-comment"># /stats /top /id /info /filter</span>
+    </div>
+  </div>
+
+  <!-- Troubleshooting -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🔍</div>
+      <div>
+        <div class="section-title">Troubleshooting</div>
+        <div class="section-subtitle">Common issues and fixes</div>
+      </div>
+    </div>
+
+    <div class="info-box warn">
+      <div class="icon">⚠️</div>
+      <div class="content">
+        <strong>FFmpeg not found</strong>
+        Install with: <code>pkg install ffmpeg</code> (Termux) or <code>apt install ffmpeg</code> (Debian/Ubuntu)
+      </div>
+    </div>
+
+    <div class="info-box warn">
+      <div class="icon">⚠️</div>
+      <div class="content">
+        <strong>NoActiveGroupCall error</strong>
+        Make sure the bot is added to the group AND there is an active voice chat. Start a voice chat manually first.
+      </div>
+    </div>
+
+    <div class="info-box warn">
+      <div class="icon">⚠️</div>
+      <div class="content">
+        <strong>MongoDB connection refused</strong>
+        Check your MONGO_DB_URI. If using Atlas, whitelist your IP in Network Access. Docker users should use <code>mongodb://mongo:27017/brandrdxmusic</code>.
+      </div>
+    </div>
+
+    <div class="info-box danger">
+      <div class="icon">🔴</div>
+      <div class="content">
+        <strong>Bot has no permission to ban/mute</strong>
+        Promote your bot to admin in the group and enable: Ban users, Restrict members, Delete messages.
+      </div>
+    </div>
+
+    <div class="info-box tip">
+      <div class="icon">💡</div>
+      <div class="content">
+        <strong>View live logs</strong>
+        Run <code>tail -f logs/bot.log</code> to monitor the bot in real-time. Check for errors after each command.
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>🎵 <strong>BrandrdXMusic</strong> — Built with Pyrogram + PyTgCalls</p>
+    <p style="margin-top:8px">Python 3.10+ required &nbsp;·&nbsp; FFmpeg required &nbsp;·&nbsp; MongoDB required</p>
+  </div>
+</div>
+
+<script>
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+function copyCode(btn) {
+  const pre = btn.closest('.code-block').querySelector('pre');
+  const text = pre.innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'copy'; btn.classList.remove('copied'); }, 1800);
+  });
+}
+</script>
+</body>
+</html>
